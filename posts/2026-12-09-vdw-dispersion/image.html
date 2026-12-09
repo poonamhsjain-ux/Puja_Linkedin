@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/base.css"></head>
+<body><div class="canvas">
+<div class="hero">
+  <h1>Why does DFT miss <span class="hl">van der Waals</span>?</h1>
+  <p>Semilocal functionals see only <b>local density</b>. Dispersion is a <b>nonlocal correlation</b> effect.</p>
+</div>
+
+<div class="row" style="margin-top:14px">
+  <div class="panel"><div class="pill">Where dispersion comes from</div>
+    <svg viewBox="0 0 420 110" width="100%" height="110">
+      <ellipse cx="90" cy="55" rx="62" ry="40" fill="#dbe6fb" stroke="#1f4fb5" stroke-width="2"/>
+      <circle cx="90" cy="55" r="11" fill="#0f1f4b"/>
+      <ellipse cx="330" cy="55" rx="62" ry="40" fill="#dbe6fb" stroke="#1f4fb5" stroke-width="2"/>
+      <circle cx="330" cy="55" r="11" fill="#0f1f4b"/>
+      <text x="50" y="45" font-size="20" fill="#b3261e" font-weight="700">δ+</text><text x="108" y="45" font-size="20" fill="#1f4fb5" font-weight="700">δ−</text>
+      <text x="290" y="45" font-size="20" fill="#b3261e" font-weight="700">δ+</text><text x="348" y="45" font-size="20" fill="#1f4fb5" font-weight="700">δ−</text>
+      <line x1="160" y1="55" x2="260" y2="55" stroke="#0f1f4b" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <text x="210" y="45" font-size="20" text-anchor="middle" fill="#0f1f4b" font-style="italic" font-family="DejaVu Serif">R</text>
+    </svg>
+    <ul><li>Correlated, instantaneous dipole fluctuations</li><li>Long range: <span class="eq" style="padding:3px 10px;font-size:19px">E<sub>disp</sub> ≈ −C<sub>6</sub>/R<sup>6</sup></span></li></ul>
+  </div>
+  <div class="panel"><div class="pill">Why semilocal DFT fails</div>
+    <p style="margin:6px 0 10px"><span class="eq">E<sub>xc</sub><sup>GGA</sup> = ∫ f( ρ(r), ∇ρ(r) ) dr</span></p>
+    <ul><li>Energy at r depends only on density <b>at</b> r</li><li>No density overlap between fragments ⇒ <span class="warn">no attraction</span></li><li>Interaction decays exponentially, not as R<sup>−6</sup></li></ul>
+  </div>
+</div>
+
+<div class="panel"><div class="pill">Test case: graphite interlayer binding</div>
+  <table>
+    <tr><th>Method</th><th>Binding (meV/atom)</th><th>Layer spacing (Å)</th><th>Verdict</th></tr>
+    <tr><td>PBE</td><td>≈ 1</td><td>≈ 4.4</td><td class="warn">Barely bound</td></tr>
+    <tr><td>LDA</td><td>≈ 24</td><td>≈ 3.33</td><td>Right spacing, wrong physics</td></tr>
+    <tr><td>RPA (reference)</td><td>≈ 48</td><td>3.34</td><td class="good">Benchmark</td></tr>
+    <tr><td>Experiment</td><td>-</td><td>3.35</td><td class="good">Target</td></tr>
+  </table>
+</div>
+
+<div class="panel"><div class="pill">The fixes (with VASP tags)</div>
+  <div class="tiles">
+    <div class="tile"><b>DFT-D3(BJ)</b>Pairwise C<sub>6</sub>/R<sup>6</sup>, damped<br><span class="eq" style="font-size:15px;padding:3px 8px;margin-top:6px">IVDW = 12</span></div>
+    <div class="tile"><b>Tkatchenko-Scheffler</b>C<sub>6</sub> from Hirshfeld density<br><span class="eq" style="font-size:15px;padding:3px 8px;margin-top:6px">IVDW = 20</span></div>
+    <div class="tile"><b>MBD</b>Many-body screening beyond pairs<br><span class="eq" style="font-size:15px;padding:3px 8px;margin-top:6px">IVDW = 202</span></div>
+    <div class="tile"><b>vdW-DF / rVV10</b>Nonlocal correlation kernel<br><span class="eq" style="font-size:15px;padding:3px 8px;margin-top:6px">LUSE_VDW</span></div>
+  </div>
+</div>
+
+<div class="panel"><div class="pill">Pitfalls</div>
+  <ul>
+    <li>D3 parameters are <b>fitted per functional</b>: D3 for PBE is not D3 for SCAN</li>
+    <li>Never stack D3 on a nonlocal vdW functional: <span class="warn">double counting</span></li>
+    <li>Layer spacing shifts band offsets and adsorption energies in 2D heterostructures</li>
+  </ul>
+</div>
+
+<div class="spacer"></div>
+<div class="footer"><div class="tags"><span>#DFT</span><span>#vanderWaals</span><span>#2DMaterials</span><span>#ComputationalChemistry</span></div><div class="sig">Puja Singhvi, PhD</div></div>
+</div></body></html>
