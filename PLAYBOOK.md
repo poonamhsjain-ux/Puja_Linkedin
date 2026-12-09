@@ -1,6 +1,6 @@
 # Daily LinkedIn post playbook
 
-Each morning a scheduled Claude run follows this file to write one post, generate its infographic, store the image in this repo, and schedule it on Buffer for **6:00 PM IST** (her best-performing time) on Puja Singhvi's personal LinkedIn profile.
+Each day a scheduled Claude run (5:05 PM IST) follows this file to write one post, generate its infographic, store the image in this repo, and schedule it on Buffer for **6:00 PM IST** (her best-performing time) on Puja Singhvi's personal LinkedIn profile.
 
 ## Fixed IDs
 
@@ -15,7 +15,7 @@ Each morning a scheduled Claude run follows this file to write one post, generat
 
 - **Never use em dashes** anywhere: post text, image text, commit messages. Use a colon, comma, full stop or parentheses instead. Check with `grep -cP "\x{2014}" post.md` (and the same on image.html) before posting; the count must be 0.
 - Every number, tag name and equation must be correct. If you are not certain of a value (experimental gap, VASP tag, citation), verify it with a web search or leave it out. A wrong number on her profile costs more than a missing one.
-- One post per day. If a post folder for today's IST date already exists in `posts/` and `posted.csv` has a Buffer id for it, stop: it is already done.
+- One post per day. If `posted.csv` already has a row for today's IST date whose status starts with `scheduled` for 18:00 or that was posted at or after 17:00 IST, stop: today's post is already handled. (Rows marked `posted` earlier on 2026-12-09 were test posts.)
 
 ## Voice and format (match the DFT example in `posts/2026-12-08-what-does-dft-calculate/post.md`)
 
