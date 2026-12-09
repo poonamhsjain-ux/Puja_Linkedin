@@ -1,0 +1,62 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/base.css">
+<style>
+.bars { display:flex; flex-direction:column; gap:24px; }
+.bargrp { display:flex; align-items:center; gap:14px; }
+.bargrp .lbl { width:170px; font-weight:700; color:var(--navy); font-size:19px; }
+.bargrp .stack { flex:1; display:flex; flex-direction:column; gap:5px; }
+.bar { height:28px; border-radius:6px; color:#fff; font-size:15px; font-weight:700; display:flex; align-items:center; padding-left:10px; white-space:nowrap; }
+.b-pbe { background:#8a93a8; } .b-hse { background:var(--blue); } .b-exp { background:var(--navy); }
+.legend { display:flex; gap:22px; font-size:16px; margin-top:4px; }
+.legend i { display:inline-block; width:16px; height:16px; border-radius:4px; vertical-align:-2px; margin-right:6px; }
+.code { font-family:"DejaVu Sans Mono", monospace; font-size:17px; color:var(--navy); background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:12px 16px; line-height:1.6; }
+.code .c { color:var(--muted); font-family:"Inter",sans-serif; font-size:15px; }
+</style></head>
+<body><div class="canvas">
+<div class="hero">
+  <h1>What does <span class="hl">HSE06</span> actually fix?</h1>
+  <p>Short-range <b>exact exchange</b> cuts self-interaction error. It is not a free band gap patch.</p>
+</div>
+
+<div class="panel" style="margin-top:14px"><div class="pill">The functional</div>
+  <p style="text-align:center;margin:6px 0 12px"><span class="eq big">E<sub>xc</sub><sup>HSE</sup> = ¼ E<sub>x</sub><sup>HF,SR</sup> + ¾ E<sub>x</sub><sup>PBE,SR</sup> + E<sub>x</sub><sup>PBE,LR</sup> + E<sub>c</sub><sup>PBE</sup></span></p>
+  <div class="chips" style="justify-content:center">
+    <div class="chip"><b>25%</b>exact exchange, short range only</div>
+    <div class="chip"><b>ω = 0.2 Å<sup>−1</sup></b>screening length</div>
+    <div class="chip"><b>PBE</b>correlation unchanged</div>
+  </div>
+</div>
+
+<div class="panel"><div class="pill">Band gaps (eV)</div>
+  <div class="bars">
+    <div class="bargrp"><div class="lbl">Si</div><div class="stack">
+      <div class="bar b-pbe" style="width:7.7%">≈ 0.6</div>
+      <div class="bar b-hse" style="width:15.4%">≈ 1.2</div>
+      <div class="bar b-exp" style="width:15%">1.17</div></div></div>
+    <div class="bargrp"><div class="lbl">Black P</div><div class="stack">
+      <div class="bar" style="width:auto;background:none;color:var(--red);padding-left:0">PBE: metal (no gap)</div>
+      <div class="bar b-hse" style="width:9%">≈ 0.3</div></div></div>
+    <div class="bargrp"><div class="lbl">MgO</div><div class="stack">
+      <div class="bar b-pbe" style="width:57.7%">≈ 4.5</div>
+      <div class="bar b-hse" style="width:83.3%">≈ 6.5</div>
+      <div class="bar b-exp" style="width:100%">7.8</div></div></div>
+  </div>
+  <div class="legend"><span><i style="background:#8a93a8"></i>PBE</span><span><i style="background:var(--blue)"></i>HSE06</span><span><i style="background:var(--navy)"></i>Experiment</span><span class="warn" style="margin-left:auto">Wide gaps: still underestimated</span></div>
+</div>
+
+<div class="row">
+  <div class="panel"><div class="pill">In VASP</div>
+    <div class="code">LHFCALC = .TRUE.<br>HFSCREEN = 0.2 <span class="c">(omit: PBE0)</span><br>AEXX &nbsp;&nbsp;&nbsp;= 0.25 <span class="c">(default)</span><br>ALGO = Damped; TIME = 0.4<br><span class="c">restart from a PBE WAVECAR</span></div>
+  </div>
+  <div class="panel"><div class="pill">Watch out</div>
+    <ul>
+      <li>Fock cost grows with <b>N<sub>k</sub><sup>2</sup></b>: 10 to 100× PBE</li>
+      <li>Tuning AEXX to match experiment is <span class="warn">empirical</span>: report it</li>
+      <li>PBE0 (unscreened) tends to <b>overshoot</b> gaps</li>
+      <li>Not a fix for strong correlation or excited states</li>
+    </ul>
+  </div>
+</div>
+
+<div class="spacer"></div>
+<div class="footer"><div class="tags"><span>#DFT</span><span>#HybridFunctionals</span><span>#BandGap</span><span>#ComputationalChemistry</span></div><div class="sig">Puja Singhvi, PhD</div></div>
+</div></body></html>

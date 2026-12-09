@@ -4,7 +4,7 @@ Daily run takes the first unchecked item. Puja can reorder, add or delete freely
 
 - [x] What does DFT actually calculate? (density vs wavefunction, band gap problem)
 - [x] Why does DFT miss van der Waals binding? (dispersion corrections, D3, TS, MBD, vdW-DF)
-- [ ] Hybrid functionals: what HSE06 fixes and what it costs (screened exchange, mixing fraction, gaps)
+- [x] Hybrid functionals: what HSE06 fixes and what it costs (screened exchange, mixing fraction, gaps)
 - [ ] DFT+U is not a free parameter (Hubbard U, linear response, NiO and transition metal oxides)
 - [ ] k-point convergence: why your total energy converged but your property did not
 - [ ] ENCUT and Pulay stress: why cell relaxations need a higher cutoff
