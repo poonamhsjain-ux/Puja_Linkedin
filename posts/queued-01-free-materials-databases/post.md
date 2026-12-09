@@ -38,4 +38,9 @@ Cite the database paper, not just the website.
 
 Save this for your next project. Which one do you use most?
 
+🎓 PhD or Masters abroad? Let's talk:
+🌐 Website: https://theadmitbuddy.com
+💬 WhatsApp: https://wa.me/919352202643
+📅 Book a call: https://topmate.io/the_admit_buddy
+
 #ComputationalChemistry #MaterialsScience #DFT #OpenData #PhDLife

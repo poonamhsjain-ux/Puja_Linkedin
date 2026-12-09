@@ -33,4 +33,9 @@ LMAXMIX = 4 for d, 6 for f
 
 U is a modeling choice, not a constant of nature. Report U, J, the method and where the value came from.
 
+🎓 PhD or Masters abroad? Let's talk:
+🌐 Website: https://theadmitbuddy.com
+💬 WhatsApp: https://wa.me/919352202643
+📅 Book a call: https://topmate.io/the_admit_buddy
+
 #ComputationalChemistry #DFT #DFTplusU #TransitionMetalOxides #MaterialsScience
