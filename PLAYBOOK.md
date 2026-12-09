@@ -17,7 +17,7 @@ Each day a scheduled Claude run (5:05 PM IST) follows this file to write one pos
 - Every number, tag name and equation must be correct. If you are not certain of a value (experimental gap, VASP tag, citation), verify it with a web search or leave it out. A wrong number on her profile costs more than a missing one.
 - One post per day. If `posted.csv` already has a row for today's IST date whose status starts with `scheduled` for 18:00 or that was posted at or after 17:00 IST, stop: today's post is already handled. (Rows marked `posted` earlier on 2026-12-09 were test posts.)
 
-## Voice and format (match the DFT example in `posts/2026-12-08-what-does-dft-calculate/post.md`)
+## Voice and format for technical posts (match the DFT example in `posts/2026-12-08-what-does-dft-calculate/post.md`)
 
 - Author: Puja Singhvi, PhD in computational materials science (TU Dresden), incoming PhD fellow in MSE at UT Dallas. Audience: grad students, PhD applicants and researchers in computational chemistry and materials science.
 - First line: the headline in Unicode bold. Generate it with `python3 tools/bold.py "Headline here"`.
@@ -30,13 +30,28 @@ Each day a scheduled Claude run (5:05 PM IST) follows this file to write one pos
 - Last line: 4 to 5 hashtags, always including `#ComputationalChemistry`.
 - Length: 1,300 to 2,600 characters (LinkedIn limit is 3,000).
 
-## Topics
+## Alternate two post types
 
-**Ready-made posts first.** If any folder `posts/queued-*` exists (Puja or Claude can drop a finished `post.md` + `image.png` there), take the alphabetically first one, rename it to `posts/<today>-<slug>` with `git mv`, check it against the absolute rules, and publish it as is. Skip writing and rendering.
+Look at the most recent post folder in `posts/` (by date, ignoring `queued-*`) and which stylesheet its `image.html` links:
+- If it linked `square.css` (technical infographic), today is a **resource post** in the handwritten style.
+- If it linked `handwritten.css`, today is a **technical post** in the square infographic style.
 
-Otherwise take the first unchecked item in `topics.md`, then tick it (`- [x]`). If none are left, pick a new topic in the same space that does not repeat anything in `posted.csv`, and add it to `topics.md` as ticked.
+**Ready-made posts first.** If any folder `posts/queued-*` exists, take the alphabetically first one, rename it to `posts/<today>-<slug>` with `git mv`, check it against the absolute rules (including re-opening every link), and publish it as is. Skip writing and rendering. (A queued post replaces whichever type was due.)
 
-## Image (infographic)
+**Technical post topic:** the first unchecked item in `topics.md`, then tick it. If none are left, pick a new topic in the same space that does not repeat anything in `posted.csv` and add it as ticked.
+
+**Resource post topic:** the first unchecked item in `resources.md`, then tick it.
+
+## Resource posts (handwritten style)
+
+Modelled on Puja's "Free Certified Courses" post (`style-references/free-certified-courses.png`), which reached 500 to 1,000 likes.
+
+- 6 to 8 items, each genuinely free (or with a free tier stated plainly), each with its official link. Prefer the official site over aggregators, and never link a page you have not opened today with WebFetch.
+- Every count and claim (entries, courses, prices, deadlines) must come from the source page or the database paper; if a number cannot be confirmed, leave it out.
+- Post text: the bold headline, one or two lines of hook, then a numbered list where each item has one line of what it is good for and the full `https://` link on its own line. Then a short "Where to start" or "Suggested order" block, one practical tip, and a one-line engagement question. 4 to 5 hashtags.
+- Image: `posts/<folder>/image.html` linking `../../tools/handwritten.css`. Use `posts/2026-12-10-free-materials-databases/image.html` (or the latest handwritten post) as the reference: doodle dashes and an underlined two-colour title on one line, a byline, a red tip box, numbered coloured items (name underlined, short link underneath, outlined badge on the right), and a black rounded "Start here" or "Suggested order" box at the bottom. Keep the title to one line (about 30 characters).
+
+## Technical posts: image (square infographic)
 
 Puja's best posts (500 to 1,000 likes) use dense, colourful, **square** infographics. Examples are in `style-references/` (look at them with the Read tool before designing). Match that look; the old portrait style in `tools/base.css` is retired because it looked flat and the 4:5 shape cropped badly.
 
