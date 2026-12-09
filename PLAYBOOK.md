@@ -24,7 +24,7 @@ Each day a scheduled Claude run (5:05 PM IST) follows this file to write one pos
 - Author: Puja Singhvi, PhD in computational materials science (TU Dresden), incoming PhD fellow in MSE at UT Dallas. Audience: grad students, PhD applicants and researchers in computational chemistry and materials science.
 - First line: the headline in Unicode bold. Generate it with `python3 tools/bold.py "Headline here"`.
 - Open by naming a common misconception or a concrete failure a practitioner hits.
-- Short paragraphs and single-line statements. Technical, precise, confident. No hype words, no emojis, no "Let's dive in", no questions to the reader as filler.
+- Short paragraphs and single-line statements. Technical, precise, confident. No hype words, no emojis (except in the contact block), no "Let's dive in", no questions to the reader as filler.
 - Use Unicode subscripts and symbols (ρ(r), εᵢ, ∇, Δ, C₆, R⁻⁶) rather than LaTeX.
 - Include at least one concrete number (a benchmark gap, an energy, a spacing) and, where relevant, the practical code-level handle (VASP tag, output file).
 - Lists as plain lines (no bullet glyphs needed), as in the example.
