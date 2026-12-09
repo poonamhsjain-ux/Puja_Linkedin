@@ -1,4 +1,7 @@
-"""Render an infographic HTML file to a LinkedIn-ready PNG (4:5 portrait, 1080x1350 at 2x).
+"""Render an infographic HTML file to a LinkedIn-ready PNG at 2x.
+
+Canvas size is read from the .canvas element: 1080x1080 (square, tools/square.css, current default)
+or 1080x1350 (old portrait, tools/base.css).
 
 Usage: python3 tools/render.py posts/<slug>/image.html posts/<slug>/image.png
 Exits non-zero if the content overflows the canvas, so overflow is caught before posting.
@@ -28,6 +31,10 @@ def main(src, out):
         page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=2)
         page.goto(src.as_uri())
         page.wait_for_timeout(300)
+        page.evaluate("document.fonts.ready")
+        w, h = page.evaluate("() => { const c = document.querySelector('.canvas'); return [c.offsetWidth, c.offsetHeight]; }")
+        page.set_viewport_size({"width": w, "height": h})
+        page.wait_for_timeout(200)
         overflow = page.evaluate(
             """() => {
                 const c = document.querySelector('.canvas') || document.body;
@@ -38,10 +45,10 @@ def main(src, out):
                 return {h: c.scrollHeight, w: c.scrollWidth, bad};
             }"""
         )
-        page.screenshot(path=out, clip={"x": 0, "y": 0, "width": W, "height": H})
+        page.screenshot(path=out, clip={"x": 0, "y": 0, "width": w, "height": h})
         browser.close()
-    if overflow["h"] > H + 1 or overflow["w"] > W + 1:
-        print(f"OVERFLOW: content is {overflow['w']}x{overflow['h']}, canvas is {W}x{H}. Shorten text.")
+    if overflow["h"] > h + 1 or overflow["w"] > w + 1:
+        print(f"OVERFLOW: content is {overflow['w']}x{overflow['h']}, canvas is {w}x{h}. Shorten text.")
         sys.exit(2)
     print(f"OK: wrote {out}")
 

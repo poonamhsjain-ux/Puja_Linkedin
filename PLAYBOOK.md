@@ -1,6 +1,6 @@
 # Daily LinkedIn post playbook
 
-Each morning a scheduled Claude run follows this file to write one post, generate its infographic, store the image in this repo, and schedule it on Buffer for **8:30 AM IST** on Puja Singhvi's personal LinkedIn profile.
+Each morning a scheduled Claude run follows this file to write one post, generate its infographic, store the image in this repo, and schedule it on Buffer for **6:00 PM IST** (her best-performing time) on Puja Singhvi's personal LinkedIn profile.
 
 ## Fixed IDs
 
@@ -38,10 +38,16 @@ Otherwise take the first unchecked item in `topics.md`, then tick it (`- [x]`). 
 
 ## Image (infographic)
 
-1. Create `posts/<YYYY-MM-DD>-<slug>/image.html` linking `../../tools/base.css`. Use `posts/2026-12-09-vdw-dispersion/image.html` (or any earlier post folder) as the reference layout: a `.canvas` div holding `.hero` (h1 with one `.hl` highlighted phrase plus a one-line subtitle), 3 to 5 `.panel` blocks each with a `.pill` title, and the `.footer` with 4 hashtags and "Puja Singhvi, PhD". Available components: `.row` (side-by-side panels), `.eq`, `.chips/.chip`, `.tiles/.tile`, `table`, `.warn`, `.good`, inline SVG diagrams.
-2. Vary the layout from day to day (table one day, tiles or a diagram another), but keep the colours and fonts of `base.css`.
-3. Render: `python3 tools/render.py posts/<folder>/image.html posts/<folder>/image.png`. It produces a 2160x2700 PNG (4:5 portrait). If it reports OVERFLOW, cut text and re-render.
-4. Open the PNG with the Read tool and look at it. Fix overlaps, clipped text, cramped or very empty areas, then re-render. Image text must match the post's numbers exactly.
+Puja's best posts (500 to 1,000 likes) use dense, colourful, **square** infographics. Examples are in `style-references/` (look at them with the Read tool before designing). Match that look; the old portrait style in `tools/base.css` is retired because it looked flat and the 4:5 shape cropped badly.
+
+1. Create `posts/<YYYY-MM-DD>-<slug>/image.html` linking `../../tools/square.css`. Use `posts/2026-12-09-dft-plus-u/image.html` as the reference layout:
+   - `.top`: a huge condensed `.title` (Oswald, uppercase, navy with one `.hl` blue phrase), a `.sub` line with a small icon, and an `.art` SVG on the right (a 3D-looking molecule, orbital, density blob, etc. built with radial gradients).
+   - A two-column `.grid` of 4 `.card`s, each with a coloured header bar (`c-navy`, `c-green`, `c-red`, `c-purple`), then one full-width card (often `c-blue light` for "In VASP" / "How to do it").
+   - Use the visual vocabulary of the references: `.ilist` with round `.ico ok` (check), `.ico no` (cross), `.ico info`, `.ico num` icons; `.eq` equations; `.code` blocks; `.callout`; small bar charts or chips with big Oswald numbers; inline SVG diagrams.
+   - Bottom `.banner` (navy, lightbulb icon, white `.t1` takeaway plus gold `.t2` line) and the `.tags` bar ending with "Puja Singhvi, PhD".
+2. Fill the square: no large empty areas, no text smaller than about 14px at 1080 wide. Vary the diagrams and charts from day to day but keep the palette, fonts and structure.
+3. Render: `python3 tools/render.py posts/<folder>/image.html posts/<folder>/image.png`. It produces a 2160x2160 PNG. If it reports OVERFLOW, cut text and re-render.
+4. Open the PNG with the Read tool and look at it. Fix overlaps, clipped or overflowing labels, cramped or empty areas, then re-render. Image text must match the post's numbers exactly.
 
 ## Publish steps
 
@@ -49,8 +55,8 @@ Otherwise take the first unchecked item in `topics.md`, then tick it (`- [x]`). 
 2. Commit `post.md`, `image.html`, `image.png`, the `topics.md` tick, and push to `main`.
 3. Buffer `upload_asset` with organizationId above, the raw image URL, name `image.png`. If status is `processing`, poll `list_assets` until `ready` (wait a few seconds between checks). If the raw URL is not yet served (GitHub can lag a minute after push), wait and retry.
 4. Buffer `create_post`: channelId above, `schedulingType: automatic`, text = contents of `post.md`, assets `[{image: {id, metadata: {altText}}}]` with a one-sentence alt text describing the infographic.
-   - If current IST time is before 08:30, use `mode: customScheduled` and `dueAt: <today>T08:30:00+05:30`.
-   - If it is already 08:30 IST or later, use `mode: shareNow`.
+   - If current IST time is before 18:00, use `mode: customScheduled` and `dueAt: <today>T18:00:00+05:30`.
+   - If it is already 18:00 IST or later, use `mode: shareNow`.
 5. Append a line to `posted.csv`: `date,folder,title,buffer_post_id,status`. Commit and push.
 
 ## If something fails

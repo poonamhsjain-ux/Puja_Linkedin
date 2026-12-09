@@ -1,0 +1,60 @@
+/* Square infographic style (1080x1080), modelled on Puja's best-performing posts
+   ("DFT in 60 seconds", "Bader charge analysis"). Use this for every new post. */
+@font-face { font-family: "Oswald"; src: url("fonts/Oswald.ttf"); font-weight: 200 700; }
+:root {
+  --navy: #0d1b4c;
+  --blue: #1a4fc4;
+  --ink: #1b1f2a;
+  --muted: #4a5163;
+  --green: #1e6b3a;
+  --red: #a8201a;
+  --purple: #4b2a8c;
+  --gold: #ffc83d;
+  --bg: #fbfcff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1080px; background: var(--bg); }
+body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--ink); }
+.canvas { width: 1080px; height: 1080px; padding: 26px 28px 0; display: flex; flex-direction: column; gap: 14px; overflow: hidden; position: relative; }
+
+/* Title block */
+.top { display: flex; align-items: center; gap: 18px; }
+.top .titles { flex: 1; }
+.title { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 74px; line-height: 0.98; letter-spacing: 0.5px; color: var(--navy); text-transform: uppercase; }
+.title .hl { color: var(--blue); }
+.sub { margin-top: 8px; font-size: 21px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.sub .hl { color: var(--blue); }
+.top .art { width: 190px; height: 150px; flex: none; }
+
+/* Section cards with coloured header bars */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.card { background: #fff; border: 2px solid var(--c, var(--navy)); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card > h2 { background: var(--c, var(--navy)); color: #fff; font-family: "Oswald", sans-serif; font-weight: 600; font-size: 23px; letter-spacing: 0.6px; text-transform: uppercase; padding: 6px 14px; }
+.card.light > h2 { background: transparent; color: var(--c); border-bottom: 2px solid var(--c); }
+.card .body { padding: 12px 14px; font-size: 16.5px; line-height: 1.38; flex: 1; }
+.c-navy { --c: var(--navy); } .c-green { --c: var(--green); } .c-red { --c: var(--red); } .c-purple { --c: var(--purple); } .c-blue { --c: var(--blue); }
+.body p + p { margin-top: 6px; }
+.body b { color: var(--navy); }
+
+/* Lists with round icons */
+.ilist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ilist li { display: flex; gap: 10px; align-items: flex-start; }
+.ico { flex: none; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.ico.ok { background: #2e8b4e; } .ico.no { background: #c62828; } .ico.info { background: var(--blue); font-family: "DejaVu Serif", serif; font-style: italic; }
+.ico.num { background: var(--c, var(--navy)); font-family: "Oswald", sans-serif; }
+
+/* Equations, code, callouts */
+.eq { display: inline-block; background: #f4f7ff; border: 1.5px solid #c9d5ef; border-radius: 8px; padding: 6px 12px; font-family: "DejaVu Serif", serif; font-size: 18px; color: var(--navy); }
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 15px; line-height: 1.55; background: #f4f7ff; border: 1.5px solid #c9d5ef; border-radius: 8px; padding: 8px 12px; color: var(--navy); }
+.code .c { color: var(--muted); font-family: "Inter", sans-serif; font-size: 13.5px; }
+.callout { border: 1.5px dashed var(--c, var(--blue)); border-radius: 10px; padding: 8px 12px; font-size: 16px; display: flex; gap: 10px; align-items: center; background: #f7f9ff; }
+.warn { color: var(--red); font-weight: 700; }
+.good { color: var(--green); font-weight: 700; }
+.big { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 34px; color: var(--navy); line-height: 1; }
+
+/* Bottom banner and hashtag bar */
+.spacer { flex: 1; }
+.banner { margin: 0 -28px; background: var(--navy); color: #fff; padding: 14px 28px; display: flex; align-items: center; gap: 18px; }
+.banner .t1 { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 27px; text-transform: uppercase; letter-spacing: 0.4px; line-height: 1.1; }
+.banner .t2 { font-family: "Oswald", sans-serif; font-weight: 600; font-size: 22px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px; }
+.tags { margin: 0 -28px; background: #08122f; color: #dfe6ff; display: flex; justify-content: space-between; padding: 8px 28px; font-size: 15px; font-weight: 600; }

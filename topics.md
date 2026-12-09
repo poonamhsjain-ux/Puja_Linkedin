@@ -5,14 +5,14 @@ Daily run takes the first unchecked item. Puja can reorder, add or delete freely
 - [x] What does DFT actually calculate? (density vs wavefunction, band gap problem)
 - [x] Why does DFT miss van der Waals binding? (dispersion corrections, D3, TS, MBD, vdW-DF)
 - [x] Hybrid functionals: what HSE06 fixes and what it costs (screened exchange, mixing fraction, gaps)
-- [ ] DFT+U is not a free parameter (Hubbard U, linear response, NiO and transition metal oxides)
+- [x] DFT+U is not a free parameter (Hubbard U, linear response, NiO and transition metal oxides)
 - [ ] k-point convergence: why your total energy converged but your property did not
 - [ ] ENCUT and Pulay stress: why cell relaxations need a higher cutoff
 - [ ] What a pseudopotential actually replaces (PAW vs norm-conserving vs ultrasoft, semicore states)
 - [ ] Smearing in metals: Methfessel-Paxton vs Gaussian vs tetrahedron, and the entropy term
 - [ ] Spin polarization: when ISPIN = 2 changes the answer (magnetic ground states, initial moments)
 - [ ] Spin-orbit coupling: when you cannot ignore it (heavy elements, band splitting, TMDs)
-- [ ] Bader charges are not oxidation states
+- [x] Bader charges are not oxidation states (already posted by Puja; do not repeat)
 - [ ] Formation energy vs cohesive energy vs binding energy: three numbers people mix up
 - [ ] Charged defects: finite-size corrections (Freysoldt, Makov-Payne) and why they matter
 - [ ] Phonons from DFPT vs finite displacements, and what imaginary modes tell you

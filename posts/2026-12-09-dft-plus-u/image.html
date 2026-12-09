@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/square.css">
+<style>
+.bars { display:flex; flex-direction:column; gap:9px; margin-top:4px; }
+.br { display:flex; align-items:center; gap:10px; font-size:15px; }
+.br .l { width:86px; font-weight:700; color:var(--navy); }
+.br .track { flex:1; height:26px; background:#f1f3f9; border-radius:6px; position:relative; }
+.br .fill { height:100%; border-radius:6px; color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; padding-left:8px; white-space:nowrap; }
+.br .range { position:absolute; top:0; bottom:0; background:repeating-linear-gradient(45deg,#1e6b3a,#1e6b3a 6px,#2e8b4e 6px,#2e8b4e 12px); border-radius:6px; color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; }
+.mini { display:flex; gap:8px; margin-top:8px; }
+.mini div { flex:1; background:#f6f0ff; border:1.5px solid #cdbcef; border-radius:8px; text-align:center; padding:5px 2px; font-size:13.5px; }
+.mini b { display:block; font-family:"Oswald",sans-serif; font-size:21px; color:var(--purple); }
+</style></head>
+<body><div class="canvas">
+
+<div class="top">
+  <div class="titles">
+    <div class="title">DFT+U is <span class="hl">not a free</span><br><span class="hl">parameter</span></div>
+    <div class="sub"><svg width="30" height="28" viewBox="0 0 30 28"><path d="M15 2 L28 26 H2 Z" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/><rect x="13.6" y="9" width="2.8" height="9" rx="1.2" fill="#c62828"/><circle cx="15" cy="22" r="1.7" fill="#c62828"/></svg>Change U and you change the answer. <span class="hl">Choose it, justify it, report it.</span></div>
+  </div>
+  <svg class="art" viewBox="0 0 190 165" style="height:165px">
+    <defs>
+      <radialGradient id="nuc" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#9fc0ff"/><stop offset="0.5" stop-color="#1a4fc4"/><stop offset="1" stop-color="#0d1b4c"/></radialGradient>
+      <radialGradient id="lobeA" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd1cc"/><stop offset="0.6" stop-color="#e0574b"/><stop offset="1" stop-color="#a8201a"/></radialGradient>
+      <radialGradient id="lobeB" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d6e4ff"/><stop offset="0.6" stop-color="#5d86e0"/><stop offset="1" stop-color="#1a4fc4"/></radialGradient>
+    </defs>
+    <g transform="translate(95 75)">
+      <ellipse rx="22" ry="44" transform="rotate(45) translate(0 -42)" fill="url(#lobeA)" opacity="0.92"/>
+      <ellipse rx="22" ry="44" transform="rotate(45) translate(0 42)" fill="url(#lobeA)" opacity="0.92"/>
+      <ellipse rx="22" ry="44" transform="rotate(-45) translate(0 -42)" fill="url(#lobeB)" opacity="0.92"/>
+      <ellipse rx="22" ry="44" transform="rotate(-45) translate(0 42)" fill="url(#lobeB)" opacity="0.92"/>
+      <circle r="17" fill="url(#nuc)"/>
+      <text y="6" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="16" fill="#fff">Ni</text>
+    </g>
+    <text x="95" y="161" text-anchor="middle" font-family="Inter" font-size="13" font-weight="600" fill="#4a5163">localized 3d states</text>
+  </svg>
+</div>
+
+<div class="grid">
+  <div class="card c-navy"><h2>Why PBE fails on d and f electrons</h2><div class="body">
+    <ul class="ilist">
+      <li><span class="ico no">✕</span><span><b>Self-interaction error</b> smears localized d/f electrons over too many sites</span></li>
+      <li><span class="ico no">✕</span><span>Partly filled d bands end up too close together: gaps collapse, moments shrink</span></li>
+      <li><span class="ico info">i</span><span><b>NiO:</b> PBE gap below <b>1 eV</b>, experiment <b>3.7 to 4.3 eV</b></span></li>
+    </ul>
+  </div></div>
+
+  <div class="card c-green"><h2>What +U actually does</h2><div class="body">
+    <p>Dudarev form, with <b>U<sub>eff</sub> = U − J</b>:</p>
+    <p style="text-align:center;margin:8px 0"><span class="eq">E = E<sub>DFT</sub> + (U<sub>eff</sub>/2) Σ<sub>σ</sub> Tr[ n<sup>σ</sup> − n<sup>σ</sup>n<sup>σ</sup> ]</span></p>
+    <ul class="ilist">
+      <li><span class="ico ok">✓</span><span>Penalizes fractional occupation of the chosen orbitals</span></li>
+      <li><span class="ico ok">✓</span><span>Pushes occupied d states down and empty ones up</span></li>
+    </ul>
+  </div></div>
+
+  <div class="card c-red"><h2>U moves every number</h2><div class="body">
+    <div style="font-size:15px;margin-bottom:2px"><b>NiO band gap (eV), PBE+U:</b></div>
+    <div class="bars">
+      <div class="br"><span class="l">U = 0</span><div class="track"><div class="fill" style="width:20%;background:#8a93a8">≈ 1.0</div></div></div>
+      <div class="br"><span class="l">U = 4 eV</span><div class="track"><div class="fill" style="width:60%;background:var(--red)">≈ 3.0</div></div></div>
+      <div class="br"><span class="l">Experiment</span><div class="track"><div class="range" style="left:74%;width:12%"></div><span style="position:absolute;left:8px;top:3px;font-weight:700;color:var(--green);font-size:15px">3.7 to 4.3</span></div></div>
+    </div>
+    <p style="margin-top:8px">Ni moment, lattice constant, magnetic order and reaction energies <span class="warn">all shift with U</span>.</p>
+  </div></div>
+
+  <div class="card c-purple"><h2>How to choose U</h2><div class="body">
+    <ul class="ilist">
+      <li><span class="ico num">1</span><span><b>Linear response:</b> compute U from first principles for your system</span></li>
+      <li><span class="ico num">2</span><span><b>Calibrated values:</b> Materials Project fits U to oxide formation enthalpies</span></li>
+    </ul>
+    <div class="mini"><div><b>6.2</b>Ni</div><div><b>5.3</b>Fe</div><div><b>3.32</b>Co</div><div><b>3.9</b>Mn</div><div><b>3.25</b>V</div></div>
+    <p style="margin-top:6px;font-size:15px">Never compare total energies computed with different U.</p>
+  </div></div>
+</div>
+
+<div class="card c-blue light"><h2>In VASP</h2><div class="body" style="display:flex;gap:14px;align-items:center">
+  <div class="code" style="flex:1.25">LDAU = .TRUE. &nbsp;&nbsp;LDAUTYPE = 2 <span class="c">(Dudarev)</span><br>LDAUL = 2 <span class="c">(d; −1 = off)</span> &nbsp;&nbsp;LDAUU = U<sub>eff</sub> &nbsp;&nbsp;LDAUJ = 0<br>LMAXMIX = 4 <span class="c">(6 for f electrons)</span></div>
+  <div class="callout" style="flex:1"><span class="ico info">i</span><span>Set spin and initial moments (ISPIN, MAGMOM) first. +U can stabilize a <b>wrong</b> magnetic state.</span></div>
+</div></div>
+
+<div class="spacer"></div>
+<div class="banner">
+  <svg width="44" height="54" viewBox="0 0 44 54"><path d="M22 3a16 16 0 0 0-9 29c2 1.6 3 3.6 3 6v3h12v-3c0-2.4 1-4.4 3-6A16 16 0 0 0 22 3z" fill="#ffc83d"/><rect x="15" y="44" width="14" height="4" rx="2" fill="#ffc83d"/><rect x="17" y="50" width="10" height="3" rx="1.5" fill="#ffc83d"/></svg>
+  <div><div class="t1">U is a modeling choice, not a constant of nature.</div><div class="t2">Report U, J, the method and where the value came from.</div></div>
+</div>
+<div class="tags"><span>#ComputationalChemistry</span><span>#DFT</span><span>#DFTplusU</span><span>#TransitionMetalOxides</span><span>Puja Singhvi, PhD</span></div>
+</div></body></html>
