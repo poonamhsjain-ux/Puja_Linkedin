@@ -30,17 +30,20 @@ Each day a scheduled Claude run (5:05 PM IST) follows this file to write one pos
 - Last line: 4 to 5 hashtags, always including `#ComputationalChemistry`.
 - Length: 1,300 to 2,600 characters (LinkedIn limit is 3,000).
 
-## Alternate two post types
+## Rotate three post types
 
 Look at the most recent post folder in `posts/` (by date, ignoring `queued-*`) and which stylesheet its `image.html` links:
-- If it linked `square.css` (technical infographic), today is a **resource post** in the handwritten style.
-- If it linked `handwritten.css`, today is a **technical post** in the square infographic style.
+- `square.css` (technical infographic) -> today is a **resource post** (`handwritten.css`).
+- `handwritten.css` (resource list) -> today is a **meme** (`meme.css`).
+- `meme.css` (meme) -> today is a **technical post** (`square.css`).
 
 **Ready-made posts first.** If any folder `posts/queued-*` exists, take the alphabetically first one, rename it to `posts/<today>-<slug>` with `git mv`, check it against the absolute rules (including re-opening every link), and publish it as is. Skip writing and rendering. (A queued post replaces whichever type was due.)
 
 **Technical post topic:** the first unchecked item in `topics.md`, then tick it. If none are left, pick a new topic in the same space that does not repeat anything in `posted.csv` and add it as ticked.
 
 **Resource post topic:** the first unchecked item in `resources.md`, then tick it.
+
+**Meme idea:** the first unchecked item in `memes.md`, then tick it.
 
 ## Resource posts (handwritten style)
 
@@ -50,6 +53,20 @@ Modelled on Puja's "Free Certified Courses" post (`style-references/free-certifi
 - Every count and claim (entries, courses, prices, deadlines) must come from the source page or the database paper; if a number cannot be confirmed, leave it out.
 - Post text: the bold headline, one or two lines of hook, then a numbered list where each item has one line of what it is good for and the full `https://` link on its own line. Then a short "Where to start" or "Suggested order" block, one practical tip, and a one-line engagement question. 4 to 5 hashtags.
 - Image: `posts/<folder>/image.html` linking `../../tools/handwritten.css`. Use `posts/2026-12-10-free-materials-databases/image.html` (or the latest handwritten post) as the reference: doodle dashes and an underlined two-colour title on one line, a byline, a red tip box, numbered coloured items (name underlined, short link underneath, outlined badge on the right), and a black rounded "Start here" or "Suggested order" box at the bottom. Keep the title to one line (about 30 characters).
+
+## Memes
+
+Puja's memes are among her highest-reach posts (her Reviewer 2 meme reached about 40k impressions). References: `style-references/meme-*.png`. Layouts live in `tools/meme.css`:
+- **chat** (`.canvas.chat`): dark messenger screenshot. Use `posts/2026-12-11-meme-reviewer-2-minor-revision/image.html` as the reference. 6 to 9 short messages, the last one a lone 🙂 or a one-word reply. Never copy a real app's logo or name.
+- **list** (`.canvas.listmeme`): 3 to 4 "Label: value" rows with a deadpan last row, and a scene panel below drawn in SVG (round-head character at a laptop, sticky notes, mug, poster, box with jokey text).
+- **journey** (`.canvas.journey`): a title, then 3 to 4 `.stage` rows (when + emoji circle, a round-head SVG character whose look degrades, a quote), punchline last.
+
+Rules:
+- Original jokes only, aimed at PhD students and computational chemists. Do not mock real, named people or institutions. Keep technical details correct.
+- Emojis go in `<span class="e">` so they render in colour.
+- Caption is SHORT: one line that sets up or echoes the joke, optionally one engagement line ("Tag the friend who..."), then 4 to 5 hashtags. No explanation of the joke, no long story, no first-person confession unless the meme is clearly about a shared experience. Puja dislikes long captions on memes.
+- Image must be readable on a phone: chat text 30px+ at 1080 wide, no clutter.
+- Do not use the same layout twice in a row (check the last meme folder).
 
 ## Technical posts: image (square infographic)
 
