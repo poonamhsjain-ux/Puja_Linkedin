@@ -32,6 +32,11 @@ Each day a scheduled Claude run (5:05 PM IST) follows this file to write one pos
 - Last line: 4 to 5 hashtags, always including `#ComputationalChemistry`.
 - Length: 1,300 to 2,600 characters (LinkedIn limit is 3,000).
 
+## Safety checks (added 2026-12-11)
+
+- Before choosing a topic or a queued post, call Buffer `list_posts` for the personal channel (status sent and scheduled, last 3 days). If a post for today's IST date already exists there, stop. If a queued post's text already went out on an earlier day, rename its folder to that date, log it in `posted.csv`, and move on to the next item.
+- Commit and push the `git mv` of the queued folder (or the new post folder) **before** calling Buffer, and push `posted.csv` right after `create_post`. If a push fails, retry once, then message Puja.
+
 ## Rotate three post types
 
 Look at the most recent post folder in `posts/` (by date, ignoring `queued-*`) and which stylesheet its `image.html` links:
