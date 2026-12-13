@@ -84,6 +84,13 @@ Puja's best posts (500 to 1,000 likes) use dense, colourful, **square** infograp
    - A two-column `.grid` of 4 `.card`s, each with a coloured header bar (`c-navy`, `c-green`, `c-red`, `c-purple`), then one full-width card (often `c-blue light` for "In VASP" / "How to do it").
    - Use the visual vocabulary of the references: `.ilist` with round `.ico ok` (check), `.ico no` (cross), `.ico info`, `.ico num` icons; `.eq` equations; `.code` blocks; `.callout`; small bar charts or chips with big Oswald numbers; inline SVG diagrams.
    - Bottom `.banner` (navy, lightbulb icon, white `.t1` takeaway plus gold `.t2` line) and the `.tags` bar ending with "Puja Singhvi, PhD".
+1b. **Real visuals are required (added 2026-12-13).** Every technical post must carry at least two code-built visuals, made with `tools/viz.py` from a `make_viz.py` script saved in the post folder: real computed graphs (convergence curves, band structures, DOS, energy vs parameter, occupation or potential curves), glossy 3D surfaces (`surface3d`: densities, bands with the Fermi level, energy landscapes), or shaded ball-and-stick structures (`ball_and_stick`, from ASE: molecules, bulk cells, slabs). Reference: `posts/2026-12-14-smearing-metals/` (or `queued-03-smearing-metals/` if not yet posted). Rules:
+   - The data must be real: computed in `make_viz.py` (tight-binding or analytic models are fine, ASE structures are fine) or copied from a cited source. Never draw a curve by hand to look like data.
+   - Anything from a model must say so on the image (a small "MODEL" tag on the card) and in the post ("here is a model ... computed with each scheme").
+   - Numbers quoted in the post and captions must come from the script output (write them to `viz_numbers.json`).
+   - Plots go in cards as `<img class="plot" src="viz_*.png">` with a one-line caption under each. Use `legend="top"` so legends never cover curves, and wide figures (about 5.3 x 2.7 inches) so text stays readable.
+   - A 3D surface or ball-and-stick render makes the best hero `.art` in the top right.
+   - Keep the script runtime under 3 minutes. Install missing packages first: `pip install --break-system-packages ase scipy`.
 2. Fill the square: no large empty areas, no text smaller than about 14px at 1080 wide. Vary the diagrams and charts from day to day but keep the palette, fonts and structure.
 3. Render: `python3 tools/render.py posts/<folder>/image.html posts/<folder>/image.png`. It produces a 2160x2160 PNG. If it reports OVERFLOW, cut text and re-render.
 4. Open the PNG with the Read tool and look at it. Fix overlaps, clipped or overflowing labels, cramped or empty areas, then re-render. Image text must match the post's numbers exactly.

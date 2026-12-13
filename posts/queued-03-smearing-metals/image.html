@@ -1,0 +1,66 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/square.css">
+<style>
+.canvas { gap: 11px; }
+.title { font-size: 60px; }
+.grid { gap: 11px; }
+.card .body { padding: 6px 10px 8px; }
+.plot { display:block; width:100%; height:196px; object-fit:contain; }
+.cap { font-size:14.5px; line-height:1.3; margin-top:2px; }
+.cap b { color: var(--navy); }
+.model { position:absolute; right:8px; top:6px; font-size:11.5px; font-weight:700; color:#fff; background:rgba(255,255,255,0.18); border-radius:5px; padding:2px 6px; letter-spacing:.3px; }
+.card { position:relative; }
+.vasp { display:flex; gap:10px; }
+.vasp div { flex:1; border-radius:9px; padding:7px 9px; font-size:14px; line-height:1.3; border:1.8px solid; background:#fff; }
+.vasp b { display:block; font-family:"Oswald",sans-serif; font-size:19px; letter-spacing:.3px; }
+.v1 { border-color:#c62828 !important; } .v1 b { color:#a8201a; }
+.v2 { border-color:#1a4fc4 !important; } .v2 b { color:#1a4fc4; }
+.v3 { border-color:#4b2a8c !important; } .v3 b { color:#4b2a8c; }
+.v4 { border-color:#1b1f2a !important; background:#1b1f2a !important; color:#fff; } .v4 b { color:#ffc83d; }
+</style></head>
+<body><div class="canvas">
+
+<div class="top">
+  <div class="titles">
+    <div class="title">Smearing is <span class="hl">not a free</span><br><span class="hl">parameter</span></div>
+    <div class="sub"><svg width="30" height="28" viewBox="0 0 30 28"><path d="M15 2 L28 26 H2 Z" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/><rect x="13.6" y="9" width="2.8" height="9" rx="1.2" fill="#c62828"/><circle cx="15" cy="22" r="1.7" fill="#c62828"/></svg>In a metal you minimize <span class="hl">F = E − σS</span>, not E.</div>
+  </div>
+  <img class="art" src="viz_fermi_surface.png" style="width:270px;height:190px;object-fit:contain;margin:-14px -10px -14px 0">
+</div>
+
+<div class="grid">
+  <div class="card c-navy"><h2>Error vs SIGMA</h2><span class="model">MODEL METAL</span><div class="body">
+    <img class="plot" src="viz_energy_vs_sigma.png">
+    <div class="cap">At SIGMA = 0.22 eV: Gaussian F off by <b class="warn">7.4 meV</b>, σ→0 and MP off by <b class="good">~0.2 meV</b></div>
+  </div></div>
+  <div class="card c-red"><h2>Why MP works</h2><div class="body">
+    <img class="plot" src="viz_occupations.png">
+    <div class="cap">MP <b>overshoots above 1 and dips below 0</b>: cancels the error in metals, <span class="warn">wrong for gapped systems</span></div>
+  </div></div>
+  <div class="card c-green"><h2>The k-point trade-off</h2><span class="model">MODEL METAL</span><div class="body">
+    <img class="plot" src="viz_kconv.png">
+    <div class="cap">To reach 0.02 meV: SIGMA 0.2 needs <b>32 × 32</b>, SIGMA 0.05 needs <b>64 × 64</b></div>
+  </div></div>
+  <div class="card c-purple"><h2>The check that matters</h2><div class="body" style="display:flex;flex-direction:column;gap:8px;justify-content:center">
+    <div class="code" style="font-size:14px">free energy TOTEN = F<br>energy without entropy = E<br>energy(sigma-&gt;0) = (E + F)/2</div>
+    <ul class="ilist" style="gap:6px">
+      <li><span class="ico ok">✓</span><span>Entropy term <b>T*S &lt; 1 meV/atom</b></span></li>
+      <li><span class="ico ok">✓</span><span>Report <b>energy(sigma→0)</b></span></li>
+      <li><span class="ico info">i</span><span>Forces and stress belong to <b>F</b></span></li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="vasp">
+  <div class="v1"><b>ISMEAR = 1</b>Methfessel-Paxton: relaxing metals, SIGMA 0.1 to 0.2</div>
+  <div class="v2"><b>ISMEAR = 0</b>Gaussian, small SIGMA: when unsure if metallic</div>
+  <div class="v3"><b>ISMEAR = −5</b>Tetrahedron: DOS and energies, not metal relaxations</div>
+  <div class="v4"><b>NEVER</b>ISMEAR &gt; 0 for semiconductors or insulators</div>
+</div>
+
+<div class="spacer"></div>
+<div class="banner">
+  <svg width="44" height="54" viewBox="0 0 44 54"><path d="M22 3a16 16 0 0 0-9 29c2 1.6 3 3.6 3 6v3h12v-3c0-2.4 1-4.4 3-6A16 16 0 0 0 22 3z" fill="#ffc83d"/><rect x="15" y="44" width="14" height="4" rx="2" fill="#ffc83d"/><rect x="17" y="50" width="10" height="3" rx="1.5" fill="#ffc83d"/></svg>
+  <div><div class="t1">Converge SIGMA and the k-mesh together.</div><div class="t2">One without the other is half a test.</div></div>
+</div>
+<div class="tags"><span>#ComputationalChemistry</span><span>#DFT</span><span>#VASP</span><span>#Metals</span><span>Puja Singhvi, PhD</span></div>
+</div></body></html>

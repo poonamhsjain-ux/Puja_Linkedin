@@ -9,7 +9,7 @@ Daily run takes the first unchecked item. Puja can reorder, add or delete freely
 - [x] k-point convergence: why your total energy converged but your property did not
 - [ ] ENCUT and Pulay stress: why cell relaxations need a higher cutoff
 - [ ] What a pseudopotential actually replaces (PAW vs norm-conserving vs ultrasoft, semicore states)
-- [ ] Smearing in metals: Methfessel-Paxton vs Gaussian vs tetrahedron, and the entropy term
+- [x] Smearing in metals: Methfessel-Paxton vs Gaussian vs tetrahedron, and the entropy term
 - [ ] Spin polarization: when ISPIN = 2 changes the answer (magnetic ground states, initial moments)
 - [ ] Spin-orbit coupling: when you cannot ignore it (heavy elements, band splitting, TMDs)
 - [x] Bader charges are not oxidation states (already posted by Puja; do not repeat)
