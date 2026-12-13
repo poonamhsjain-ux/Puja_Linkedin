@@ -1,0 +1,79 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tools/square.css">
+<style>
+.need { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
+.need div { background:#fff3f2; border:1.5px solid #f0c2bd; border-radius:8px; padding:6px 8px; font-size:14.5px; line-height:1.3; }
+.need b { display:block; color:var(--red); font-size:15.5px; }
+.cmp { display:flex; gap:10px; margin-top:6px; }
+.cmp > div { flex:1; border-radius:8px; padding:7px 9px; font-size:14.5px; line-height:1.3; }
+.cmp .a { background:#eef6f0; border:1.5px solid #b9dcc4; }
+.cmp .b { background:#fff3f2; border:1.5px solid #f0c2bd; }
+.cmp b { display:block; font-size:15.5px; }
+</style></head>
+<body><div class="canvas">
+
+<div class="top">
+  <div class="titles">
+    <div class="title">Energy converged.<br><span class="hl">Property did not.</span></div>
+    <div class="sub"><svg width="30" height="28" viewBox="0 0 30 28"><path d="M15 2 L28 26 H2 Z" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/><rect x="13.6" y="9" width="2.8" height="9" rx="1.2" fill="#c62828"/><circle cx="15" cy="22" r="1.7" fill="#c62828"/></svg>A 1 meV/atom energy test is <span class="hl">necessary, not sufficient.</span></div>
+  </div>
+  <svg class="art" viewBox="0 0 190 165" style="height:165px">
+    <polygon points="95,10 170,52 170,124 95,160 20,124 20,52" fill="#eaf0fc" stroke="#1a4fc4" stroke-width="3"/>
+    <g fill="#1a4fc4">
+      <circle cx="58" cy="52" r="4"/><circle cx="95" cy="52" r="4"/>
+      <circle cx="40" cy="86" r="4"/><circle cx="77" cy="86" r="4"/><circle cx="113" cy="86" r="4"/><circle cx="150" cy="86" r="4"/>
+      <circle cx="58" cy="120" r="4"/><circle cx="95" cy="120" r="4"/><circle cx="132" cy="120" r="4"/>
+    </g>
+    <circle cx="95" cy="86" r="6" fill="#0d1b4c"/><text x="95" y="76" text-anchor="middle" font-family="Inter" font-weight="700" font-size="14" fill="#0d1b4c">Γ</text>
+    <circle cx="150" cy="66" r="7" fill="#c62828"/><text x="142" y="54" text-anchor="middle" font-family="Inter" font-weight="700" font-size="12" fill="#c62828">CBM?</text>
+  </svg>
+</div>
+
+<div class="grid">
+  <div class="card c-navy"><h2>Why convergence differs</h2><div class="body">
+    <div class="cmp">
+      <div class="a"><b style="color:var(--green)">Insulators</b>Smooth bands: energy converges fast with k density</div>
+      <div class="b"><b style="color:var(--red)">Metals</b>Occupations jump at the Fermi surface: energy, forces, stress converge slowly</div>
+    </div>
+    <p style="margin-top:8px;font-size:15px">Smearing helps metals, but trades one error for another.</p>
+  </div></div>
+
+  <div class="card c-red"><h2>Needs a denser mesh</h2><div class="body">
+    <div class="need">
+      <div><b>Band gaps</b>Si CBM sits ~85% from Γ to X</div>
+      <div><b>DOS, E<sub>F</sub></b>especially in metals</div>
+      <div><b>Optics</b>LOPTICS needs far more k than SCF</div>
+      <div><b>Magnetic anisotropy</b>1 to 2 μeV/atom in bcc Fe</div>
+    </div>
+    <p style="margin-top:6px;font-size:15px">Plus stress and elastic constants in metals.</p>
+  </div></div>
+
+  <div class="card c-green"><h2>Practical rules</h2><div class="body">
+    <ul class="ilist">
+      <li><span class="ico ok">✓</span><span>Converge <b>the quantity you report</b></span></li>
+      <li><span class="ico ok">✓</span><span>Compare structures at the same <b>k density</b>, not the same mesh</span></li>
+      <li><span class="ico ok">✓</span><span><b>Γ-centred</b> meshes for hexagonal cells</span></li>
+      <li><span class="ico ok">✓</span><span>Slabs and 2D: <b>1 k-point</b> along vacuum</span></li>
+    </ul>
+  </div></div>
+
+  <div class="card c-purple"><h2>Gaps: read them right</h2><div class="body">
+    <ul class="ilist">
+      <li><span class="ico no">✕</span><span>Gap from the SCF mesh may <b>miss the band edges</b></span></li>
+      <li><span class="ico ok">✓</span><span>Band structure along a path, or a fine non-self-consistent grid</span></li>
+      <li><span class="ico info">i</span><span>Check where the VBM and CBM actually sit</span></li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="card c-blue light"><h2>In VASP</h2><div class="body" style="display:flex;gap:14px;align-items:center">
+  <div class="code" style="flex:1.3">KSPACING <span class="c">(same k density across cells)</span><br>ISMEAR = 0, small SIGMA <span class="c">(semiconductors)</span><br>ISMEAR = 1 <span class="c">(relaxing metals)</span> &nbsp;ISMEAR = −5 <span class="c">(DOS)</span></div>
+  <div class="callout" style="flex:1"><span class="ico info">i</span><span>Tetrahedron (ISMEAR = −5) is for accurate DOS and energies, <b>not</b> for relaxing metals.</span></div>
+</div></div>
+
+<div class="spacer"></div>
+<div class="banner">
+  <svg width="44" height="54" viewBox="0 0 44 54"><path d="M22 3a16 16 0 0 0-9 29c2 1.6 3 3.6 3 6v3h12v-3c0-2.4 1-4.4 3-6A16 16 0 0 0 22 3z" fill="#ffc83d"/><rect x="15" y="44" width="14" height="4" rx="2" fill="#ffc83d"/><rect x="17" y="50" width="10" height="3" rx="1.5" fill="#ffc83d"/></svg>
+  <div><div class="t1">Converge what you report, not just E<sub>total</sub>.</div><div class="t2">Report the mesh, the smearing and what you converged.</div></div>
+</div>
+<div class="tags"><span>#ComputationalChemistry</span><span>#DFT</span><span>#VASP</span><span>#Convergence</span><span>Puja Singhvi, PhD</span></div>
+</div></body></html>
